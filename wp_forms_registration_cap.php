@@ -246,6 +246,47 @@ function multi_form_admin_bar_count( $wp_admin_bar ) {
 }
 
 // ============================================================
+// MOBILE: Force the counter node to stay visible in admin bar
+// ============================================================
+
+add_action( 'wp_head', 'multi_form_admin_bar_mobile_css' );
+add_action( 'admin_head', 'multi_form_admin_bar_mobile_css' );
+
+function multi_form_admin_bar_mobile_css() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    ?>
+    <style>
+        @media screen and (max-width: 782px) {
+            #wpadminbar #wp-admin-bar-retreat-reg-count {
+                display: block !important;
+                position: fixed !important;
+                top: 46px !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                background: #1d2327 !important;
+                z-index: 99999 !important;
+            }
+            #wpadminbar #wp-admin-bar-retreat-reg-count > .ab-item {
+                display: block !important;
+                width: 100% !important;
+                text-align: center !important;
+                color: #00b9eb !important;
+                font-size: 12px !important;
+                padding: 6px 0 !important;
+                line-height: 1.4 !important;
+                white-space: nowrap;
+            }
+            /* push page content down to make room */
+            html { margin-top: 80px !important; }
+        }
+    </style>
+    <?php
+}
+
+// ============================================================
 // OPTIONAL: WP-CLI commands
 // ============================================================
 // wp retreat count | reset | set <number>
